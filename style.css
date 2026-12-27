@@ -1,0 +1,162 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #dceeff, #f1f5fc);
+    color: #23364a;
+    min-height: 100vh;
+}
+
+header {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 32px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+h1 {
+    margin: 0;
+    font-size: 32px;
+}
+
+main {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 24px 24px;
+}
+
+form {
+    background: white;
+    padding: 24px;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+form[hidden] {
+    display: none;
+}
+
+label {
+    font-weight: bold;
+}
+
+input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #c5d5e5;
+    border-radius: 10px;
+    font-size: 16px;
+}
+
+input:focus {
+    outline: 2px solid #6ca9e8;
+}
+
+button {
+    background: #347bc4;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 20px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #2867a8;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+#city-error,
+.error {
+    color: #c03939;
+    margin: 0;
+}
+
+#city-error:empty {
+    display: none;
+}
+
+#city-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 24px;
+}
+
+#city-list button {
+    background: white;
+    color: #347bc4;
+    border: 1px solid #c5d5e5;
+}
+
+#city-list button.active {
+    background: #347bc4;
+    color: white;
+}
+
+#weather {
+    margin-top: 24px;
+}
+
+#forecast {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.day-card {
+    background: white;
+    border-radius: 20px;
+    padding: 24px;
+    box-shadow: 0 4px 16px rgba(35, 54, 74, 0.08);
+}
+
+.day-card h3 {
+    margin-top: 0;
+}
+
+.temperature {
+    font-size: 28px;
+    font-weight: bold;
+    color: #347bc4;
+}
+
+footer {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 10px 24px 24px;
+    color: #546b82;
+    font-size: 13px;
+}
+
+@media (max-width: 700px) {
+    header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    h1 {
+        font-size: 26px;
+    }
+
+    #forecast {
+        grid-template-columns: 1fr;
+    }
+
+    form {
+        padding: 18px;
+    }
+}
