@@ -197,3 +197,99 @@ function requestLocation() {
 }
 
 requestLocation();
+
+const cityInput = document.getElementById("city-input");
+const citySuggestions = document.getElementById("city-suggestions");
+const cityError = document.getElementById("city-error");
+
+let suggestions = [];
+let searchRequest = 0;
+
+cityInput.addEventListener("input", async function () {
+    const query = cityInput.value.trim();
+    const requestId = ++searchRequest;
+
+    cityError.textContent = "";
+
+    if (suggestions.some(city => city.name === query)) {
+        return;
+    }
+
+    citySuggestions.innerHTML = "";
+    suggestions = [];
+
+    if (query.length < 2) {
+        return;
+    }
+
+    const url = "https://geocoding-api.open-meteo.com/v1/search" +
+        "?name=" + encodeURIComponent(query) +
+        "&count=20&language=ru&format=json";
+
+    try {
+        const response = await fetch(url);
+
+        if (!response.ok) {
+            throw new Error("Ошибка поиска города");
+        }
+
+        const data = await response.json();
+
+        if (requestId !== searchRequest) {
+            return;
+        }
+
+        suggestions = (data.results || [])
+            .filter(place =>
+                place.feature_code &&
+                place.feature_code.startsWith("PPL")
+            )
+            .map(function (place) {
+                return {
+                    id: place.id,
+                    name: [place.name, place.admin1, place.country]
+                        .filter(Boolean).join(", "),
+                    latitude: place.latitude,
+                    longitude: place.longitude
+                };
+            });
+
+        suggestions.forEach(function (city) {
+            const option = document.createElement("option");
+
+            option.value = city.name;
+            citySuggestions.append(option);
+        });
+
+    } catch (error) {
+        if (requestId === searchRequest) {
+            cityError.textContent = "Не удалось загрузить список городов";
+        }
+    }
+});
+
+cityForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    const city = suggestions.find(function (item) {
+        return item.name === cityInput.value.trim();
+    });
+
+    if (!city) {
+        cityError.textContent = "Выберите существующий город из списка";
+        return;
+    }
+
+    if (locations.some(location => location.id === city.id)) {
+        cityError.textContent = "Этот город уже добавлен";
+        return;
+    }
+
+    addLocation(city);
+
+    searchRequest++;
+    cityInput.value = "";
+    cityError.textContent = "";
+    citySuggestions.innerHTML = "";
+    suggestions = [];
+});
