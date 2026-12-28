@@ -153,7 +153,11 @@ function saveState() {
         selectedLocationId: selectedLocation.id
     };
 
-    localStorage.setItem("weather-app", JSON.stringify(state));
+    try {
+        localStorage.setItem("weather-app", JSON.stringify(state));
+    } catch (error) {
+        console.warn("Не удалось сохранить города", error);
+    }
 }
 
 function restoreState() {
