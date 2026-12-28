@@ -146,6 +146,11 @@ footer {
     header {
         flex-direction: column;
         align-items: stretch;
+        padding: 20px 16px;
+    }
+
+    main {
+        padding: 0 16px 20px;
     }
 
     h1 {
@@ -153,10 +158,40 @@ footer {
     }
 
     #forecast {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
 
     form {
         padding: 18px;
     }
+
+    #city-list button {
+        width: 100%;
+    }
+
+    .day-card {
+        min-width: 0;
+        padding: 18px;
+    }
+
+    .temperature {
+        font-size: 24px;
+    }
+
+    footer {
+        padding: 10px 16px 20px;
+    }
+}
+
+#city-list button {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+
+#location-name {
+    overflow-wrap: anywhere;
+}
+
+input {
+    min-width: 0;
 }
