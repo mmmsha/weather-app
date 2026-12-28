@@ -147,8 +147,42 @@ function renderCities() {
     });
 }
 
+function saveState() {
+    const state = {
+        locations: locations,
+        selectedLocationId: selectedLocation.id
+    };
+
+    localStorage.setItem("weather-app", JSON.stringify(state));
+}
+
+function restoreState() {
+    try {
+        const state = JSON.parse(localStorage.getItem("weather-app"));
+
+        if (!state || !Array.isArray(state.locations) ||
+            state.locations.length === 0) {
+            return false;
+        }
+
+        locations = state.locations;
+        cityForm.hidden = false;
+
+        const location = locations.find(function (item) {
+            return item.id === state.selectedLocationId;
+        }) || locations[0];
+
+        selectLocation(location);
+
+        return true;
+    } catch (error) {
+        return false;
+    }
+}
+
 function selectLocation(location) {
     selectedLocation = location;
+    saveState();
     renderCities();
     loadWeather(location);
 }
@@ -196,7 +230,9 @@ function requestLocation() {
     );
 }
 
-requestLocation();
+if (!restoreState()) {
+    requestLocation();
+}
 
 const cityInput = document.getElementById("city-input");
 const citySuggestions = document.getElementById("city-suggestions");
